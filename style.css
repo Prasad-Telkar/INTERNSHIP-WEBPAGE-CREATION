@@ -1,0 +1,181 @@
+
+  :root{
+    --ink: #0e1b2b;
+    --panel: #132338;
+    --panel-line: #24405c;
+    --amber: #ffb454;
+    --amber-dim: #8a6a3a;
+    --paper: #eef2f6;
+    --paper-dim: #9fb0c3;
+    --green: #6fd3a3;
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 15% 10%, #16283f 0%, transparent 45%),
+      radial-gradient(circle at 85% 90%, #122032 0%, transparent 40%),
+      var(--ink);
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--paper);
+    padding: 64px 24px 96px;
+  }
+
+  .page{
+    max-width: 1040px;
+    margin: 0 auto;
+  }
+
+  .eyebrow{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--amber);
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width: 22px; height: 1px;
+    background: var(--amber);
+    display:inline-block;
+  }
+
+  h1{
+    font-size: clamp(2.6rem, 5vw, 4.2rem);
+    line-height: 0.98;
+    margin: 0 0 14px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  h1 span{ color: var(--amber); }
+
+  .sub{
+    max-width: 560px;
+    color: var(--paper-dim);
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0 0 56px;
+  }
+
+  .grid{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+  @media (max-width: 720px){
+    .grid{ grid-template-columns: 1fr; }
+  }
+
+  .card{
+    position: relative;
+    background: linear-gradient(160deg, var(--panel), #0f1d2e 85%);
+    border: 1px solid var(--panel-line);
+    border-radius: 4px;
+    padding: 30px 28px 26px;
+    overflow: hidden;
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+
+  .card::before{
+    content: attr(data-tag);
+    position: absolute;
+    top: 0; right: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    background: var(--amber);
+    padding: 5px 12px;
+    border-bottom-left-radius: 4px;
+    font-weight: 600;
+  }
+
+  .card::after{
+    content:"";
+    position:absolute;
+    left:0; top:0; bottom:0;
+    width: 3px;
+    background: var(--panel-line);
+    transition: background .25s ease;
+  }
+
+  .card:hover{
+    transform: translateY(-4px);
+    border-color: var(--amber-dim);
+    box-shadow: 0 18px 40px -18px rgba(0,0,0,0.6);
+  }
+  .card:hover::after{ background: var(--amber); }
+
+  .card h2{
+    font-size: 22px;
+    margin: 6px 0 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    max-width: 85%;
+  }
+
+  .specs{
+    list-style: none;
+    padding: 0;
+    margin: 0 0 26px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--paper-dim);
+    border-top: 1px dashed var(--panel-line);
+  }
+  .specs li{
+    display:flex;
+    justify-content: space-between;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--panel-line);
+  }
+  .specs li span:first-child{
+    color: #5c7690;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 11px;
+  }
+  .specs li span:last-child{
+    color: var(--paper);
+    font-weight: 500;
+  }
+  .stipend-open{ color: var(--green) !important; }
+
+  .btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: 1px solid var(--amber);
+    color: var(--amber);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    padding: 11px 18px;
+    border-radius: 3px;
+    transition: background .2s ease, color .2s ease;
+  }
+  .btn:hover{
+    background: var(--amber);
+    color: var(--ink);
+  }
+  .btn::after{
+    content: "→";
+    transition: transform .2s ease;
+  }
+  .btn:hover::after{ transform: translateX(3px); }
+
+  footer.note{
+    margin-top: 48px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #4c6580;
+    text-align: center;
+  }
