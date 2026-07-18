@@ -18,8 +18,8 @@ The Internship Webpage Recreation is a responsive web page developed using HTML5
 
 ## 🛠️ Technologies Used
 
-- HTML5
-- CSS3
+- HTML
+- CSS
 - Visual Studio Code
 - Git & GitHub
 - GitHub Pages
